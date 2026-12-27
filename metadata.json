@@ -1,0 +1,6 @@
+{
+  "name": "رفيق — الملزمة الذكية الموحدة",
+  "description": "منصة تعليمية عربية ذكية تحوّل المحاضرات والملازم وملفات تيليجرام المُصدَّرة إلى ملزمة موحدة منظمة بلا تكرار، مع اختبارات تفاعلية ومساحة رفيق الحر.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,485 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ================================================================
+   أنظمة الألوان الثلاثة لتطبيق رفيق (RaFiG)
+   ================================================================ */
+:root,
+html[data-theme="marble_olive"] {
+  --rf-bg: #F6F3EC;
+  --rf-card: #FFFDF9;
+  --rf-surface: #ECE7DB;
+  --rf-surface-hover: #E3DCCB;
+  --rf-border: #DDD5C5;
+  --rf-text: #3B352E;
+  --rf-muted: #6E665B;
+  --rf-accent: #556B2F;
+  --rf-accent-secondary: #6B7F3E;
+  --rf-accent-soft: rgba(85, 107, 47, 0.11);
+  --rf-accent-border: rgba(85, 107, 47, 0.34);
+  --rf-accent-ink: #FFFDF9;
+  --rf-header-bg: rgba(255, 253, 249, 0.94);
+  --rf-selection-bg: rgba(85, 107, 47, 0.22);
+  --rf-blockquote-bg: rgba(85, 107, 47, 0.06);
+  --rf-blockquote-border: rgba(85, 107, 47, 0.28);
+  --rf-table-head: #ECE7DB;
+  --rf-swatch: #556B2F;
+  --rf-danger: #B42318;
+  --rf-danger-soft: rgba(180, 35, 24, 0.1);
+  --rf-danger-border: rgba(180, 35, 24, 0.28);
+  --rf-success: #2F6F4E;
+  --rf-success-soft: rgba(47, 111, 78, 0.11);
+  --rf-success-border: rgba(47, 111, 78, 0.3);
+  --rf-warning: #9A5B13;
+  --rf-warning-soft: rgba(154, 91, 19, 0.11);
+  --rf-warning-border: rgba(154, 91, 19, 0.3);
+  --rf-shadow: 0 2px 14px rgba(59, 53, 46, 0.045);
+  color-scheme: light;
+}
+
+html[data-theme="sage_forest"] {
+  --rf-bg: #16201B;
+  --rf-card: #1F2D26;
+  --rf-surface: #25362D;
+  --rf-surface-hover: #2C4036;
+  --rf-border: #2F4439;
+  --rf-text: #E8EDE8;
+  --rf-muted: #A3B5AA;
+  --rf-accent: #7BB696;
+  --rf-accent-secondary: #98C9AE;
+  --rf-accent-soft: rgba(123, 182, 150, 0.14);
+  --rf-accent-border: rgba(123, 182, 150, 0.38);
+  --rf-accent-ink: #16201B;
+  --rf-header-bg: rgba(22, 32, 27, 0.94);
+  --rf-selection-bg: rgba(123, 182, 150, 0.26);
+  --rf-blockquote-bg: rgba(123, 182, 150, 0.09);
+  --rf-blockquote-border: rgba(123, 182, 150, 0.30);
+  --rf-table-head: #25362D;
+  --rf-swatch: #7BB696;
+  --rf-danger: #F28B82;
+  --rf-danger-soft: rgba(242, 139, 130, 0.14);
+  --rf-danger-border: rgba(242, 139, 130, 0.35);
+  --rf-success: #86EFAC;
+  --rf-success-soft: rgba(134, 239, 172, 0.12);
+  --rf-success-border: rgba(134, 239, 172, 0.32);
+  --rf-warning: #F5C375;
+  --rf-warning-soft: rgba(245, 195, 117, 0.12);
+  --rf-warning-border: rgba(245, 195, 117, 0.32);
+  --rf-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+  color-scheme: dark;
+}
+
+html[data-theme="palm_sand"] {
+  --rf-bg: #F3EFE6;
+  --rf-card: #FAF8F3;
+  --rf-surface: #E9E3D6;
+  --rf-surface-hover: #E0D8C8;
+  --rf-border: #D9D0BF;
+  --rf-text: #2C2621;
+  --rf-muted: #695F55;
+  --rf-accent: #3D5A45;
+  --rf-accent-secondary: #52745B;
+  --rf-accent-soft: rgba(61, 90, 69, 0.11);
+  --rf-accent-border: rgba(61, 90, 69, 0.34);
+  --rf-accent-ink: #FAF8F3;
+  --rf-header-bg: rgba(250, 248, 243, 0.94);
+  --rf-selection-bg: rgba(61, 90, 69, 0.22);
+  --rf-blockquote-bg: rgba(61, 90, 69, 0.06);
+  --rf-blockquote-border: rgba(61, 90, 69, 0.28);
+  --rf-table-head: #E9E3D6;
+  --rf-swatch: #3D5A45;
+  --rf-danger: #B42318;
+  --rf-danger-soft: rgba(180, 35, 24, 0.1);
+  --rf-danger-border: rgba(180, 35, 24, 0.28);
+  --rf-success: #2C6B4B;
+  --rf-success-soft: rgba(44, 107, 75, 0.11);
+  --rf-success-border: rgba(44, 107, 75, 0.3);
+  --rf-warning: #925410;
+  --rf-warning-soft: rgba(146, 84, 16, 0.11);
+  --rf-warning-border: rgba(146, 84, 16, 0.3);
+  --rf-shadow: 0 2px 14px rgba(44, 38, 33, 0.045);
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--rf-bg);
+    color: var(--rf-text);
+    font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--rf-bg);
+    color: var(--rf-text);
+    font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--rf-selection-bg);
+    color: var(--rf-text);
+  }
+
+  button, a, select, input, textarea {
+    font-family: inherit;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--rf-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ================================================================
+   الكلاسات الدلالية
+   ================================================================ */
+.rafeeq-card {
+  background-color: var(--rf-card);
+  border: 1px solid var(--rf-border);
+  box-shadow: var(--rf-shadow);
+  border-radius: 1.25rem;
+}
+
+.rafeeq-header {
+  background-color: var(--rf-header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rf-border);
+}
+
+.rafeeq-nav {
+  background-color: var(--rf-header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--rf-border);
+}
+
+.rafeeq-btn-primary {
+  background-color: var(--rf-accent);
+  color: var(--rf-accent-ink);
+  border: 1px solid transparent;
+  transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rafeeq-btn-primary:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.rafeeq-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.rafeeq-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rafeeq-btn-soft {
+  background-color: var(--rf-surface);
+  color: var(--rf-text);
+  border: 1px solid var(--rf-border);
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rafeeq-btn-soft:hover:not(:disabled) {
+  background-color: var(--rf-surface-hover);
+  border-color: var(--rf-accent-border);
+}
+
+.rafeeq-btn-soft:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.rafeeq-btn-soft:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rafeeq-input {
+  background-color: var(--rf-surface);
+  color: var(--rf-text);
+  border: 1px solid var(--rf-border);
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rafeeq-input::placeholder {
+  color: var(--rf-muted);
+}
+
+.rafeeq-input:focus {
+  background-color: var(--rf-card);
+  border-color: var(--rf-accent);
+  outline: none;
+}
+
+.font-heading {
+  font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ================================================================
+   تنسيق القراءة العربية (.arabic-prose)
+   ================================================================ */
+.arabic-prose {
+  font-family: 'Tajawal', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.95;
+  color: var(--rf-text);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.arabic-prose h1,
+.arabic-prose h2,
+.arabic-prose h3,
+.arabic-prose h4 {
+  font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--rf-accent);
+  text-wrap: balance;
+  margin-top: 1.4em;
+  margin-bottom: 0.55em;
+  line-height: 1.45;
+}
+
+.arabic-prose h1 { font-size: 1.5rem; }
+.arabic-prose h2 {
+  font-size: 1.25rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--rf-border);
+}
+.arabic-prose h3 { font-size: 1.1rem; }
+.arabic-prose h4 { font-size: 1rem; }
+
+.arabic-prose p {
+  margin-top: 0;
+  margin-bottom: 0.9em;
+}
+
+.arabic-prose ul,
+.arabic-prose ol {
+  margin: 0.5em 0 1em;
+  padding-right: 1.5rem;
+  padding-left: 0;
+}
+
+.arabic-prose ul { list-style-type: disc; }
+.arabic-prose ol { list-style-type: decimal; }
+
+.arabic-prose li {
+  margin-bottom: 0.45em;
+}
+
+.arabic-prose strong {
+  font-weight: 700;
+  color: var(--rf-text);
+}
+
+.arabic-prose blockquote {
+  margin: 1rem 0;
+  padding: 0.9rem 1.15rem;
+  border-radius: 0.875rem;
+  background-color: var(--rf-blockquote-bg);
+  border: 1px solid var(--rf-blockquote-border);
+  color: var(--rf-text);
+}
+
+.arabic-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.arabic-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.925rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.arabic-prose .rf-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0;
+  border: 1px solid var(--rf-border);
+  border-radius: 0.875rem;
+}
+
+.arabic-prose thead {
+  background-color: var(--rf-table-head);
+}
+
+.arabic-prose th,
+.arabic-prose td {
+  padding: 0.7rem 0.9rem;
+  text-align: right;
+  border-bottom: 1px solid var(--rf-border);
+  vertical-align: top;
+}
+
+.arabic-prose tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.arabic-prose code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.4rem;
+  background-color: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  font-size: 0.88em;
+}
+
+.arabic-prose pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: 0.875rem;
+  background-color: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+}
+
+.arabic-prose pre code {
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
+.arabic-prose hr {
+  border: none;
+  border-top: 1px solid var(--rf-border);
+  margin: 1.25rem 0;
+}
+
+/* ================================================================
+   مساحة «رفيق الحر» (IBM Plex Sans Arabic فقط)
+   ================================================================ */
+.rafeeq-free-scope {
+  font-family: 'IBM Plex Sans Arabic', 'Tajawal', system-ui, sans-serif;
+}
+
+.rafeeq-free-prose {
+  font-family: 'IBM Plex Sans Arabic', 'Tajawal', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 2.02;
+  letter-spacing: 0.004em;
+  color: var(--rf-text);
+  overflow-wrap: break-word;
+}
+
+.rafeeq-free-prose p {
+  margin: 0 0 1em;
+}
+
+.rafeeq-free-prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* ================================================================
+   دعم الحواف الآمنة (Safe Areas) وتقليل الحركة
+   ================================================================ */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes rf-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rf-animate-in {
+  animation: rf-fade-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ================================================================
+   تنسيق الطباعة وحفظ PDF العربي (RTL)
+   ================================================================ */
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #1f1b16 !important;
+    font-family: 'Tajawal', system-ui, sans-serif !important;
+    direction: rtl !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .print-avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-root {
+    --rf-bg: #ffffff;
+    --rf-card: #ffffff;
+    --rf-surface: #f5f3ee;
+    --rf-border: #d5cfc2;
+    --rf-text: #1f1b16;
+    --rf-muted: #5a534a;
+    --rf-accent: #3d5220;
+    --rf-table-head: #ece8df;
+    --rf-blockquote-bg: #f6f8f2;
+    --rf-blockquote-border: #c5d1b3;
+    background: #ffffff !important;
+    color: #1f1b16 !important;
+  }
+
+  .rafeeq-card {
+    box-shadow: none !important;
+    border-color: #d5cfc2 !important;
+    background: #ffffff !important;
+  }
+}
+
+.print-only {
+  display: none;
+}

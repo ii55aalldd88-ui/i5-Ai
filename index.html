@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="marble_olive">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F6F3EC" />
+    <title>رفيق — الملزمة الذكية الموحدة</title>
+    <meta name="description" content="منصة تعليمية عربية ذكية تحوّل المحاضرات والملازم وملفات تيليجرام المُصدَّرة إلى ملزمة موحدة منظمة بلا تكرار، مع اختبارات تفاعلية ومساحة رفيق الحر." />
+    <meta property="og:title" content="رفيق — الملزمة الذكية الموحدة" />
+    <meta property="og:description" content="منصة تعليمية عربية ذكية تحوّل المحاضرات والملازم وملفات تيليجرام المُصدَّرة إلى ملزمة موحدة منظمة بلا تكرار، مع اختبارات تفاعلية ومساحة رفيق الحر." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var metaMap = {
+          marble_olive: { bg: '#F6F3EC', accent: '#556B2F', text: '#3B352E', dark: false },
+          sage_forest: { bg: '#16201B', accent: '#7BB696', text: '#E8EDE8', dark: true },
+          palm_sand: { bg: '#F3EFE6', accent: '#3D5A45', text: '#2C2621', dark: false }
+        };
+        try {
+          var saved = localStorage.getItem('rafeeq_theme') || 'marble_olive';
+          if (!metaMap[saved]) saved = 'marble_olive';
+          var html = document.documentElement;
+          html.setAttribute('data-theme', saved);
+          if (metaMap[saved].dark) html.classList.add('dark');
+          else html.classList.remove('dark');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', metaMap[saved].bg);
+          document.documentElement.style.setProperty('--boot-bg', metaMap[saved].bg);
+          document.documentElement.style.setProperty('--boot-accent', metaMap[saved].accent);
+          document.documentElement.style.setProperty('--boot-text', metaMap[saved].text);
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      #rafeeq-boot {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background: var(--boot-bg, #F6F3EC);
+        color: var(--boot-text, #3B352E);
+        font-family: 'Tajawal', 'Cairo', system-ui, sans-serif;
+        z-index: 9999;
+      }
+      #rafeeq-boot .boot-spinner {
+        width: 38px;
+        height: 38px;
+        border-radius: 9999px;
+        border: 3px solid rgba(85, 107, 47, 0.16);
+        border-top-color: var(--boot-accent, #556B2F);
+        animation: rf-spin 0.8s linear infinite;
+      }
+      #rafeeq-boot p {
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+      @keyframes rf-spin {
+        to { transform: rotate(360deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #rafeeq-boot .boot-spinner { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="rafeeq-boot" role="status" aria-live="polite">
+        <div class="boot-spinner" aria-hidden="true"></div>
+        <p>جاري فتح ملزمة رفيق...</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
